@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="20" data-provider-thread-count="20" name="Failed suite [SiteCore CRM Form Testing]" guice-stage="DEVELOPMENT">
+  <listeners>
+    <listener class-name="com.listeners.TestListener"/>
+  </listeners>
+  <test thread-count="20" name="NewsComponentCaseCE(failed)">
+    <parameter name="brandName" value="CASE"/>
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.tests.News">
+        <methods>
+          <include name="createNewsMainPage"/>
+          <include name="refreshLog"/>
+          <include name="specifications"/>
+        </methods>
+      </class> <!-- com.tests.News -->
+    </classes>
+  </test> <!-- NewsComponentCaseCE(failed) -->
+</suite> <!-- Failed suite [SiteCore CRM Form Testing] -->

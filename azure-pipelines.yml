@@ -1,0 +1,116 @@
+#pool:
+#   vmImage: windows-latest
+
+pool: Windows SQL Agent
+
+parameters:
+- name: replaceSummaryReportOnly
+  displayName: 'Run for Replacing Summary Report Only'
+  type: string
+  default: 'No'
+  values:
+  - 'Yes'
+  - 'No'
+
+jobs:
+- job: BuildAndPublishArtifacts
+  displayName: 'Run Maven Test, PowerShell Script, Copy Files, and Publish Artifacts'
+  timeoutInMinutes: 900
+  condition: eq('${{ parameters.replaceSummaryReportOnly }}', 'No')
+  steps:
+
+    - task: Maven@4
+      inputs:
+        mavenPomFile: 'pom.xml'
+        goals: 'test'
+        options: 'test -Dsurefire.suiteXmlFiles=testng.xml'
+        publishJUnitResults: false
+        javaHomeOption: 'JDKVersion'
+        mavenVersionOption: 'Default'
+        mavenAuthenticateFeed: false
+        effectivePomSkip: false
+        sonarQubeRunAnalysis: false
+      continueOnError: true
+      timeoutInMinutes: 900
+
+    - task: PowerShell@2
+      inputs:
+        targetType: 'inline'
+        script: |
+          # directory where the HTML file is located
+          $directoryPath = "$(System.DefaultWorkingDirectory)"  
+          
+          # generated HTML file
+          $htmlFile = Get-ChildItem -Path $directoryPath -Filter "*.html" -Recurse | Select-Object -First 1
+          
+          # Check if an HTML file was found
+          if ($htmlFile) {
+              Write-Host "Found HTML file: $($htmlFile.FullName)"
+              
+              # Read content from the HTML file
+              $content = Get-Content -Path $htmlFile.FullName -Raw
+          
+              # Replace the specific string in the content (escaped backslashes and forward slash)
+              $updatedContent = $content -replace [regex]::Escape('C:\agent\_work\5\s/'), './'
+          
+              # Write the updated content back to the file
+              Set-Content -Path $htmlFile.FullName -Value $updatedContent
+              Write-Host "Replaced content in $($htmlFile.FullName)"
+          } else {
+              Write-Host "No HTML file found in the specified directory."
+          }
+
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(agent.builddirectory)'
+        Contents: '**/ExtentReport*.html'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)'
+        flattenFolders: true
+    
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: 'C:\AutomationDownloads'
+        Contents: 'SummaryReport.xlsx'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)'
+        flattenFolders: true
+      continueOnError: true
+
+    - task: CopyFiles@2
+      inputs:
+        SourceFolder: '$(Build.SourcesDirectory)/FailedTestsScreenshots'
+        Contents: '**'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)/FailedTestsScreenshots'
+
+
+    - task: PublishBuildArtifacts@1
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'drop'
+        publishLocation: 'Container'
+
+- job: ReplaceSummaryReportOnly
+  displayName: 'Replace Summary Report Only'
+  condition: eq('${{ parameters.replaceSummaryReportOnly }}', 'Yes')
+  steps:
+    - task: PowerShell@2
+      displayName: 'Replace Summary Report'
+      inputs:
+        targetType: 'inline'
+        script: |
+          Write-Host "Replacing Summary Report from src/main/resources/SummaryReportBackUp/SummaryReport.xlsx to C:\AutomationDownloads\SummaryReport.xlsx"
+          Copy-Item -Path $(sourcePath) -Destination $(destPath) -Force
+          
+    - task: CopyFiles@2
+      displayName: 'Copy Replaced Summary Report to Staging'
+      inputs:
+        SourceFolder: 'C:\AutomationDownloads'
+        Contents: 'SummaryReport.xlsx'
+        TargetFolder: '$(Build.ArtifactStagingDirectory)'
+        flattenFolders: true
+
+    - task: PublishBuildArtifacts@1
+      displayName: 'Publish Summary Report Artifact'
+      inputs:
+        PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+        ArtifactName: 'drop'
+        publishLocation: 'Container'

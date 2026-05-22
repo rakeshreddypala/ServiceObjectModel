@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="tests" data-provider-thread-count="5" name="Failed suite [SitecoreQa10.3_parallel_offline]">
+  <listeners>
+    <listener class-name="com.listeners.TestListener"/>
+  </listeners>
+  <test thread-count="5" name="Brand:Case CE Browser:firefox(failed)">
+    <parameter name="brandName" value="Case CE"/>
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="com.tests.FloatingMenus">
+        <methods>
+          <include name="verifyGenericPopUp"/>
+          <include name="refreshLog"/>
+          <include name="closeAll"/>
+          <include name="specifications"/>
+        </methods>
+      </class> <!-- com.tests.FloatingMenus -->
+    </classes>
+  </test> <!-- Brand:Case CE Browser:firefox(failed) -->
+</suite> <!-- Failed suite [SitecoreQa10.3_parallel_offline] -->

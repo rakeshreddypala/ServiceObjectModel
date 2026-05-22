@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="tests" data-provider-thread-count="5" name="Failed suite [SitecoreQa10.3_parallel_devops]">
+  <listeners>
+    <listener class-name="com.listeners.TestListener"/>
+  </listeners>
+  <test thread-count="5" name="Brand:Case CE Browser:firefox(failed)">
+    <parameter name="brandName" value="Case CE"/>
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="com.tests.LoadingIcon">
+        <methods>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+          <include name="closeAll"/>
+          <include name="verifyLoadingIconVisibility"/>
+        </methods>
+      </class> <!-- com.tests.LoadingIcon -->
+      <class name="com.tests.HeaderFooter">
+        <methods>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+          <include name="HeaderFooterTestCases"/>
+          <include name="closeAll"/>
+        </methods>
+      </class> <!-- com.tests.HeaderFooter -->
+      <class name="com.tests.SearchAndFilter">
+        <methods>
+          <include name="verifyOtherContentFilter"/>
+          <include name="verifyResetFilterAndAbsencePagination"/>
+          <include name="verifyPresenceOfPagination"/>
+          <include name="specifications"/>
+          <include name="closeAll"/>
+          <include name="refreshLog"/>
+          <include name="verifySearchForSeries"/>
+        </methods>
+      </class> <!-- com.tests.SearchAndFilter -->
+    </classes>
+  </test> <!-- Brand:Case CE Browser:firefox(failed) -->
+  <test thread-count="5" name="Brand:Steyr Browser:firefox(failed)">
+    <parameter name="brandName" value="Steyr"/>
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="com.tests.LoadingIcon">
+        <methods>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+          <include name="closeAll"/>
+          <include name="verifyLoadingIconVisibility"/>
+        </methods>
+      </class> <!-- com.tests.LoadingIcon -->
+      <class name="com.tests.SearchAndFilter">
+        <methods>
+          <include name="verifyOtherContentFilter"/>
+          <include name="closeAll"/>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+        </methods>
+      </class> <!-- com.tests.SearchAndFilter -->
+    </classes>
+  </test> <!-- Brand:Steyr Browser:firefox(failed) -->
+  <test thread-count="5" name="Brand:Case IH Browser:firefox(failed)">
+    <parameter name="brandName" value="Case IH"/>
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="com.tests.LoadingIcon">
+        <methods>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+          <include name="closeAll"/>
+          <include name="verifyLoadingIconVisibility"/>
+        </methods>
+      </class> <!-- com.tests.LoadingIcon -->
+      <class name="com.tests.SearchAndFilter">
+        <methods>
+          <include name="verifyLineListing"/>
+          <include name="verifyOtherContentFilter"/>
+          <include name="verifyResetFilterAndAbsencePagination"/>
+          <include name="verifyPresenceOfPagination"/>
+          <include name="specifications"/>
+          <include name="closeAll"/>
+          <include name="verifySearchForEditorialPage"/>
+          <include name="refreshLog"/>
+        </methods>
+      </class> <!-- com.tests.SearchAndFilter -->
+    </classes>
+  </test> <!-- Brand:Case IH Browser:firefox(failed) -->
+  <test thread-count="5" name="Brand:New Holland Construction Browser:firefox(failed)">
+    <parameter name="brandName" value="New Holland Construction"/>
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="com.tests.LoadingIcon">
+        <methods>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+          <include name="closeAll"/>
+          <include name="verifyLoadingIconVisibility"/>
+        </methods>
+      </class> <!-- com.tests.LoadingIcon -->
+      <class name="com.tests.HeaderFooter">
+        <methods>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+          <include name="closeAll"/>
+          <include name="HeaderFooterTestCases"/>
+        </methods>
+      </class> <!-- com.tests.HeaderFooter -->
+      <class name="com.tests.SearchAndFilter">
+        <methods>
+          <include name="verifyOtherContentFilter"/>
+          <include name="verifyResetFilterAndAbsencePagination"/>
+          <include name="verifyPresenceOfPagination"/>
+          <include name="verifySearchForModel"/>
+          <include name="closeAll"/>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+        </methods>
+      </class> <!-- com.tests.SearchAndFilter -->
+    </classes>
+  </test> <!-- Brand:New Holland Construction Browser:firefox(failed) -->
+  <test thread-count="5" name="Brand:New Holland Browser:firefox(failed)">
+    <parameter name="brandName" value="New Holland"/>
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="com.tests.LoadingIcon">
+        <methods>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+          <include name="closeAll"/>
+          <include name="verifyLoadingIconVisibility"/>
+          <include name="verifyLoadingIconInVisibility"/>
+        </methods>
+      </class> <!-- com.tests.LoadingIcon -->
+      <class name="com.tests.HeaderFooter">
+        <methods>
+          <include name="specifications"/>
+          <include name="refreshLog"/>
+          <include name="HeaderFooterTestCases"/>
+          <include name="closeAll"/>
+        </methods>
+      </class> <!-- com.tests.HeaderFooter -->
+      <class name="com.tests.SearchAndFilter">
+        <methods>
+          <include name="verifyOtherContentFilter"/>
+          <include name="verifyResetFilterAndAbsencePagination"/>
+          <include name="specifications"/>
+          <include name="closeAll"/>
+          <include name="verifySearchForEditorialPage"/>
+          <include name="refreshLog"/>
+        </methods>
+      </class> <!-- com.tests.SearchAndFilter -->
+    </classes>
+  </test> <!-- Brand:New Holland Browser:firefox(failed) -->
+</suite> <!-- Failed suite [SitecoreQa10.3_parallel_devops] -->

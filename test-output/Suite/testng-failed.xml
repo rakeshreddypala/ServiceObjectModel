@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [Suite]">
+  <listeners>
+    <listener class-name="com.listeners.TestListener"/>
+  </listeners>
+  <test thread-count="5" name="Brand:New Holland Browser:chrome(failed)">
+    <parameter name="brandName" value="New Holland"/>
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.tests.TextModule">
+        <methods>
+          <include name="verifyTextModuleFrontEnd"/>
+          <include name="refreshLog"/>
+          <include name="specifications"/>
+        </methods>
+      </class> <!-- com.tests.TextModule -->
+    </classes>
+  </test> <!-- Brand:New Holland Browser:chrome(failed) -->
+</suite> <!-- Failed suite [Suite] -->

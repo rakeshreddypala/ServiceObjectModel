@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite thread-count="20" name="Automation Testing" data-provider-thread-count="20">
+<listeners>
+<listener class-name="com.listeners.TestListener"></listener>
+</listeners>
+<test parallel="false" name="CaseCE Test cases">
+<parameter name="browser" value="chrome"></parameter>
+<parameter name="brandName" value="CASE"></parameter>
+<classes>
+<class name="com.tests.News" />
+</classes>
+</test>
+</suite>

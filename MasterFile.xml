@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="tests" data-provider-thread-count="5" name="SitecoreQa10.3_parallel_devops">
+  <listeners>
+    <listener class-name="com.listeners.TestListener"/>
+  </listeners>
+  <test thread-count="5" name="Brand:Case CE Browser:chrome">
+    <parameter name="brandName" value="Case CE"/>
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.tests.HeroSection"/>
+      <class name="com.tests.NavigationBar"/>
+      <class name="com.tests.SeriesListing"/>
+      <class name="com.tests.SpecificationTable"/>
+      <class name="com.tests.Breadcrumb"/>
+    </classes>
+  </test> <!-- Brand:Case CE Browser:chrome -->
+  <test thread-count="5" name="Brand:Case IH Browser:chrome">
+    <parameter name="brandName" value="Case IH"/>
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.tests.Features"/>
+      <class name="com.tests.HeroSection"/>
+      <class name="com.tests.NavigationBar"/>
+      <class name="com.tests.ProductFilter"/>
+      <class name="com.tests.SeriesListing"/>
+      <class name="com.tests.SpecificationTable"/>
+      <class name="com.tests.AddToAnyTool"/>
+      <class name="com.tests.Breadcrumb"/>
+      <class name="com.tests.CrmForm"/>
+      <class name="com.tests.DealerLocator"/>
+      <class name="com.tests.MarketoForm"/>
+      <class name="com.tests.MultiStepForm"/>
+      <class name="com.tests.News"/>
+    </classes>
+  </test> <!-- Brand:Case IH Browser:chrome -->
+  <test thread-count="5" name="Brand:Steyr Browser:chrome">
+    <parameter name="brandName" value="Steyr"/>
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.tests.HeroSection"/>
+      <class name="com.tests.NavigationBar"/>
+      <class name="com.tests.ProductFilter"/>
+      <class name="com.tests.SeriesListing"/>
+      <class name="com.tests.SpecialOffer"/>
+      <class name="com.tests.SpecificationTable"/>
+      <class name="com.tests.Breadcrumb"/>
+    </classes>
+  </test> <!-- Brand:Steyr Browser:chrome -->
+  <test thread-count="5" name="Brand:New Holland Browser:chrome">
+    <parameter name="brandName" value="New Holland"/>
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.tests.HeroSection"/>
+      <class name="com.tests.NavigationBar"/>
+      <class name="com.tests.SeriesListing"/>
+      <class name="com.tests.SpecificationTable"/>
+      <class name="com.tests.Breadcrumb"/>
+      <class name="com.tests.DealerLocator"/>
+      <class name="com.tests.MultiStepForm"/>
+    </classes>
+  </test> <!-- Brand:New Holland Browser:chrome -->
+  <test thread-count="5" name="Brand:New Holland Construction Browser:chrome">
+    <parameter name="brandName" value="New Holland Construction"/>
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="com.tests.HeroSection"/>
+      <class name="com.tests.NavigationBar"/>
+      <class name="com.tests.SeriesListing"/>
+      <class name="com.tests.SpecificationTable"/>
+      <class name="com.tests.Breadcrumb"/>
+    </classes>
+  </test> <!-- Brand:New Holland Construction Browser:chrome -->
+</suite> <!-- SitecoreQa10.3_parallel_devops -->
